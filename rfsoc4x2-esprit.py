@@ -7,7 +7,9 @@ import numpy as np
 import time
 import os
 import subprocess
-from tlast_generator import tlast_generator_driver
+
+import importlib
+esprit_driver = importlib.import_module("hls-esprit/esprit_driver")
 
 MODULE_PATH = os.path.dirname(os.path.realpath(__file__))
 CLOCKWIZARD_LOCK_ADDRESS = 0x0004
@@ -24,8 +26,8 @@ RFSOC4X2_LMX_FREQ = 491.52
 
 
 class CaptureADCsMTS(Overlay):
-    """Overlay to capture coherent IQ Data from all ADCs"""
-    def __init__(self, bitfile_name='CaptureADCsMTS.xsa', **kwargs):
+    """Overlay for DoA Estimation with ESPRIT on the RFSoC4x2"""
+    def __init__(self, bitfile_name='rfsoc4x2-esprit.xsa', **kwargs):
         xrfclk.set_ref_clks(lmk_freq = RFSOC4X2_LMK_FREQ, lmx_freq = RFSOC4X2_LMX_FREQ)
         time.sleep(0.5)        
         super().__init__(resolve_binary_path(bitfile_name), **kwargs)
@@ -35,9 +37,9 @@ class CaptureADCsMTS(Overlay):
         # invert channel4 / ADCD on RFSoC4x2 for MTS
         # as ADCD is connected inversed on the RFSOC4x2 PCB 
         # see: https://discuss.pynq.io/t/no-mts-on-rfsoc4x2/5727/2
-        tlast_generator = self.DMA.tlast_generator
-        tlast_generator.invert_in4_real = True
-        tlast_generator.invert_in4_imag = True
+        esprit = self.esprit_0
+        esprit.invert_in4_real = True
+        esprit.invert_in4_imag = True
 
     def init_adcs(self, freq=2400.0):
         for i in [0,2]:
@@ -127,75 +129,34 @@ class CaptureADCsMTS(Overlay):
         
     def receive_data(self, size):  
         """
-        Receive a number of samples (size) from the adcs to a complex double array.
+        Receive a number of packages (size) from the esprit.
         """
-        tlast_generator = self.DMA.tlast_generator
-        dma_adca_real = self.DMA.adca_dma_real
-        dma_adcb_real = self.DMA.adcb_dma_real
-        dma_adcc_real = self.DMA.adcc_dma_real
-        dma_adcd_real = self.DMA.adcd_dma_real
-        dma_adca_imag = self.DMA.adca_dma_imag
-        dma_adcb_imag = self.DMA.adcb_dma_imag
-        dma_adcc_imag = self.DMA.adcc_dma_imag
-        dma_adcd_imag = self.DMA.adcd_dma_imag
+        esprit = self.esprit_0
+        dma_esprit = self.DMA.axi_dma
 
         # allocate buffers and start DMA transfer
         # DMA will not actually transfer anything because the packet generator is not triggered
-        buffer_adca_real = allocate(shape=(size), dtype=np.int16)
-        buffer_adcb_real = allocate(shape=(size), dtype=np.int16)
-        buffer_adcc_real = allocate(shape=(size), dtype=np.int16)
-        buffer_adcd_real = allocate(shape=(size), dtype=np.int16)
-        buffer_adca_imag = allocate(shape=(size), dtype=np.int16)
-        buffer_adcb_imag = allocate(shape=(size), dtype=np.int16)
-        buffer_adcc_imag = allocate(shape=(size), dtype=np.int16)
-        buffer_adcd_imag = allocate(shape=(size), dtype=np.int16)
+        # for RFSoC4x2: 4 Antennas -> 3 Sources + 1 Number Sources -> 4*32bit packages
+        buffer_esprit = allocate(shape=(4*size), dtype=np.int32)
 
-        dma_adca_real.recvchannel.transfer(buffer_adca_real)
-        dma_adcb_real.recvchannel.transfer(buffer_adcb_real)
-        dma_adcc_real.recvchannel.transfer(buffer_adcc_real)
-        dma_adcd_real.recvchannel.transfer(buffer_adcd_real)
-        dma_adca_imag.recvchannel.transfer(buffer_adca_imag)
-        dma_adcb_imag.recvchannel.transfer(buffer_adcb_imag)
-        dma_adcc_imag.recvchannel.transfer(buffer_adcc_imag)
-        dma_adcd_imag.recvchannel.transfer(buffer_adcd_imag)
+        dma_esprit.recvchannel.transfer(buffer_esprit)
 
         # configure packet generation
-        tlast_generator.packet_size = size
-        tlast_generator.auto_restart_counter = size
-        tlast_generator.ctrl_auto_restart = True
+        esprit.packet_size = size
+        esprit.auto_restart_counter = size
+        esprit.ctrl_auto_restart = True
 
         # trigger packet generator by setting the global trigger bit
-        tlast_generator.ctrl_ap_start = True
+        esprit.ctrl_ap_start = True
 
         # wait for results to arrive
-        dma_adca_real.recvchannel.wait()
-        dma_adcb_real.recvchannel.wait()
-        dma_adcc_real.recvchannel.wait()
-        dma_adcd_real.recvchannel.wait()
-        dma_adca_imag.recvchannel.wait()
-        dma_adcb_imag.recvchannel.wait()
-        dma_adcc_imag.recvchannel.wait()
-        dma_adcd_imag.recvchannel.wait()
+        dma_esprit.recvchannel.wait()
 
         # convert buffer format to python array
-        data_adca_real = np.array(buffer_adca_real)
-        data_adcb_real = np.array(buffer_adcb_real)
-        data_adcc_real = np.array(buffer_adcc_real)
-        data_adcd_real = np.array(buffer_adcd_real)
-        data_adca_imag = np.array(buffer_adca_imag)
-        data_adcb_imag = np.array(buffer_adcb_imag)
-        data_adcc_imag = np.array(buffer_adcc_imag)
-        data_adcd_imag = np.array(buffer_adcd_imag)
+        data_esprit = np.array(buffer_esprit)
 
         # release dma transfer buffer
-        buffer_adca_real.freebuffer()
-        buffer_adcb_real.freebuffer()
-        buffer_adcc_real.freebuffer()
-        buffer_adcd_real.freebuffer()
-        buffer_adca_imag.freebuffer()
-        buffer_adcb_imag.freebuffer()
-        buffer_adcc_imag.freebuffer()
-        buffer_adcd_imag.freebuffer()
+        buffer_esprit.freebuffer()
 
         # convert to double data type, normalize it, and return result
         data_adca_real = np.divide(data_adca_real.astype('double'), 2**15-1)
