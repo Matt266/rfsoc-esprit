@@ -1,0 +1,33 @@
+{
+   "ActiveEmotionalView":"Default View",
+   "Default View_ScaleFactor":"0.906464",
+   "Default View_TopLeft":"-129,-34",
+   "ExpandedHierarchyInLayout":"",
+   "guistr":"# # String gsaved with Nlview 7.0r4  2019-12-20 bk=1.5203 VDI=41 GEI=36 GUI=JA:10.0 TLS
+#  -string -flagsOSRD
+preplace port M00_AXI_RFDC -pg 1 -lvl 3 -x 990 -y 380 -defaultsOSRD
+preplace port M01_AXI_DAS -pg 1 -lvl 3 -x 990 -y 400 -defaultsOSRD
+preplace port M02_AXI_PACKET -pg 1 -lvl 3 -x 990 -y 420 -defaultsOSRD
+preplace port M03_AXI_DMA_REAL -pg 1 -lvl 3 -x 990 -y 440 -defaultsOSRD
+preplace port M04_AXI_DMA_IMAG -pg 1 -lvl 3 -x 990 -y 460 -defaultsOSRD
+preplace port S_AXI_DMA -pg 1 -lvl 0 -x 0 -y 270 -defaultsOSRD
+preplace port port-id_sysclk -pg 1 -lvl 3 -x 990 -y 620 -defaultsOSRD
+preplace portBus aresetn -pg 1 -lvl 3 -x 990 -y 150 -defaultsOSRD
+preplace inst rst_ps8_0_96M -pg 1 -lvl 1 -x 340 -y 110 -defaultsOSRD
+preplace inst ps8_0_axi_periph -pg 1 -lvl 2 -x 820 -y 420 -defaultsOSRD
+preplace inst zynq_ultra_ps_e_0 -pg 1 -lvl 1 -x 340 -y 310 -defaultsOSRD
+preplace netloc rst_ps8_0_96M_peripheral_aresetn 1 1 2 670 150 NJ
+preplace netloc zynq_ultra_ps_e_0_pl_clk0 1 0 3 30 210 660 620 NJ
+preplace netloc zynq_ultra_ps_e_0_pl_resetn0 1 0 2 20 10 650
+preplace netloc ps8_0_axi_periph_M00_AXI 1 2 1 NJ 380
+preplace netloc ps8_0_axi_periph_M01_AXI 1 2 1 NJ 400
+preplace netloc ps8_0_axi_periph_M02_AXI 1 2 1 NJ 420
+preplace netloc ps8_0_axi_periph_M03_AXI 1 2 1 NJ 440
+preplace netloc ps8_0_axi_periph_M04_AXI 1 2 1 NJ 460
+preplace netloc zynq_ultra_ps_e_0_M_AXI_HPM0_FPD 1 1 1 N 280
+preplace netloc S_AXI_DMA_1 1 0 1 N 270
+levelinfo -pg 1 0 340 820 990
+pagesize -pg 1 -db -bbox -sgen -130 0 1190 640
+"
+}
+0

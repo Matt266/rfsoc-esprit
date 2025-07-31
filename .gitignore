@@ -1,0 +1,8 @@
+*.cache/
+*.gen/
+*.hw/
+*.ip_user_files/
+*.runs/
+
+__pycache__/
+*.py[cod]

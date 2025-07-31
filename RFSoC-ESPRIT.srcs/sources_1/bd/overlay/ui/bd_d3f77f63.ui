@@ -1,0 +1,129 @@
+{
+   "ActiveEmotionalView":"No Loops",
+   "Default View_ScaleFactor":"0.559091",
+   "Default View_TopLeft":"-404,50",
+   "ExpandedHierarchyInLayout":"",
+   "No Loops_ExpandedHierarchyInLayout":"",
+   "No Loops_Layout":"# # String gsaved with Nlview 7.7.1 2023-07-26 3bc4126617 VDI=43 GEI=38 GUI=JA:21.0
+#  -string -flagsOSRD
+preplace port s_axi -pg 1 -lvl 0 -x 0 -y 100 -defaultsOSRD
+preplace port sysref_in -pg 1 -lvl 0 -x 0 -y 300 -defaultsOSRD
+preplace port adc2_clk -pg 1 -lvl 0 -x 0 -y 120 -defaultsOSRD
+preplace port vin2_01 -pg 1 -lvl 0 -x 0 -y 220 -defaultsOSRD
+preplace port vin2_23 -pg 1 -lvl 0 -x 0 -y 240 -defaultsOSRD
+preplace port vin0_01 -pg 1 -lvl 0 -x 0 -y 140 -defaultsOSRD
+preplace port vin0_23 -pg 1 -lvl 0 -x 0 -y 160 -defaultsOSRD
+preplace port M_AXIS_ADCB_IMAG -pg 1 -lvl 3 -x 620 -y 1180 -defaultsOSRD
+preplace port M_AXIS_ADCB_REAL -pg 1 -lvl 3 -x 620 -y 640 -defaultsOSRD
+preplace port M_AXIS_ADCA_IMAG -pg 1 -lvl 3 -x 620 -y 820 -defaultsOSRD
+preplace port M_AXIS_ADCC_IMAG -pg 1 -lvl 3 -x 620 -y 460 -defaultsOSRD
+preplace port M_AXIS_ADCD_REAL -pg 1 -lvl 3 -x 620 -y 280 -defaultsOSRD
+preplace port M_AXIS_ADCA_REAL -pg 1 -lvl 3 -x 620 -y 1000 -defaultsOSRD
+preplace port M_AXIS_ADCD_IMAG -pg 1 -lvl 3 -x 620 -y 100 -defaultsOSRD
+preplace port M_AXIS_ADCC_REAL -pg 1 -lvl 3 -x 620 -y 1360 -defaultsOSRD
+preplace port vin1_01 -pg 1 -lvl 0 -x 0 -y 180 -defaultsOSRD
+preplace port vin1_23 -pg 1 -lvl 0 -x 0 -y 200 -defaultsOSRD
+preplace port vin3_23 -pg 1 -lvl 0 -x 0 -y 280 -defaultsOSRD
+preplace port vin3_01 -pg 1 -lvl 0 -x 0 -y 260 -defaultsOSRD
+preplace port port-id_s_axi_aclk -pg 1 -lvl 0 -x 0 -y 320 -defaultsOSRD
+preplace port port-id_M_AXIS_ACLK -pg 1 -lvl 0 -x 0 -y 40 -defaultsOSRD
+preplace port port-id_M_AXIS_ARESETn -pg 1 -lvl 0 -x 0 -y 20 -defaultsOSRD
+preplace port port-id_clkRF -pg 1 -lvl 0 -x 0 -y 1400 -defaultsOSRD
+preplace port port-id_UserSYSREF -pg 1 -lvl 0 -x 0 -y 360 -defaultsOSRD
+preplace port port-id_s_axi_aresetn -pg 1 -lvl 0 -x 0 -y 340 -defaultsOSRD
+preplace port port-id_ingress_aresetn -pg 1 -lvl 0 -x 0 -y 1320 -defaultsOSRD
+preplace inst RFDC -pg 1 -lvl 1 -x 170 -y 80 -swap {0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 38 19 20 21 18 23 24 25 78 27 28 29 58 31 32 33 22 35 36 37 26 39 40 41 30 43 44 45 34 47 48 49 62 51 52 53 74 55 56 57 70 59 60 61 66 63 64 65 42 67 68 69 46 71 72 73 50 75 76 77 54 79 80 81 82 83 84 85 86 87 88 89 90 91 92 93 94 95 96 97 98 99 100 101 102 103 104 105 106 107 108 109 110 111 112 113 114 115 116 117 118 119 120 124 121 125 122 126 123 127} -defaultsOSRD -pinDir s_axi left -pinY s_axi 20L -pinDir m00_axis right -pinY m00_axis 200R -pinDir m01_axis right -pinY m01_axis 20R -pinDir m02_axis right -pinY m02_axis 1280R -pinDir m03_axis right -pinY m03_axis 380R -pinDir m10_axis right -pinY m10_axis 40R -pinDir m11_axis right -pinY m11_axis 60R -pinDir m12_axis right -pinY m12_axis 80R -pinDir m13_axis right -pinY m13_axis 100R -pinDir m20_axis right -pinY m20_axis 560R -pinDir m21_axis right -pinY m21_axis 1100R -pinDir m22_axis right -pinY m22_axis 920R -pinDir m23_axis right -pinY m23_axis 740R -pinDir m30_axis right -pinY m30_axis 220R -pinDir m31_axis right -pinY m31_axis 240R -pinDir m32_axis right -pinY m32_axis 260R -pinDir m33_axis right -pinY m33_axis 280R -pinDir adc2_clk left -pinY adc2_clk 40L -pinDir vin0_01 left -pinY vin0_01 60L -pinDir vin0_23 left -pinY vin0_23 80L -pinDir vin1_01 left -pinY vin1_01 100L -pinDir vin1_23 left -pinY vin1_23 120L -pinDir vin2_01 left -pinY vin2_01 140L -pinDir vin2_23 left -pinY vin2_23 160L -pinDir vin3_01 left -pinY vin3_01 180L -pinDir vin3_23 left -pinY vin3_23 200L -pinDir sysref_in left -pinY sysref_in 220L -pinDir clk_adc0 right -pinY clk_adc0 1300R -pinDir clk_adc1 right -pinY clk_adc1 1320R -pinDir clk_adc2 right -pinY clk_adc2 1340R -pinDir clk_adc3 right -pinY clk_adc3 1360R -pinDir s_axi_aclk left -pinY s_axi_aclk 240L -pinDir s_axi_aresetn left -pinY s_axi_aresetn 260L -pinDir irq right -pinY irq 1380R -pinDir user_sysref_adc left -pinY user_sysref_adc 280L -pinDir m0_axis_aresetn left -pinY m0_axis_aresetn 1240L -pinDir m0_axis_aclk left -pinY m0_axis_aclk 1320L -pinDir m1_axis_aresetn left -pinY m1_axis_aresetn 1260L -pinDir m1_axis_aclk left -pinY m1_axis_aclk 1340L -pinDir m2_axis_aresetn left -pinY m2_axis_aresetn 1280L -pinDir m2_axis_aclk left -pinY m2_axis_aclk 1360L -pinDir m3_axis_aresetn left -pinY m3_axis_aresetn 1300L -pinDir m3_axis_aclk left -pinY m3_axis_aclk 1380L
+preplace inst axis_clock_adc20_real -pg 1 -lvl 2 -x 480 -y 620 -swap {0 1 2 3 4 5 6 7 10 8 11 9} -defaultsOSRD -pinDir S_AXIS left -pinY S_AXIS 20L -pinDir M_AXIS right -pinY M_AXIS 20R -pinDir s_axis_aresetn left -pinY s_axis_aresetn 80L -pinDir m_axis_aresetn left -pinY m_axis_aresetn 40L -pinDir s_axis_aclk left -pinY s_axis_aclk 100L -pinDir m_axis_aclk left -pinY m_axis_aclk 60L
+preplace inst axis_clock_adc20_imag -pg 1 -lvl 2 -x 480 -y 1160 -swap {0 1 2 3 4 5 6 7 10 8 11 9} -defaultsOSRD -pinDir S_AXIS left -pinY S_AXIS 20L -pinDir M_AXIS right -pinY M_AXIS 20R -pinDir s_axis_aresetn left -pinY s_axis_aresetn 80L -pinDir m_axis_aresetn left -pinY m_axis_aresetn 40L -pinDir s_axis_aclk left -pinY s_axis_aclk 100L -pinDir m_axis_aclk left -pinY m_axis_aclk 60L
+preplace inst axis_clock_adc21_imag -pg 1 -lvl 2 -x 480 -y 800 -swap {0 1 2 3 4 5 6 7 10 8 11 9} -defaultsOSRD -pinDir S_AXIS left -pinY S_AXIS 20L -pinDir M_AXIS right -pinY M_AXIS 20R -pinDir s_axis_aresetn left -pinY s_axis_aresetn 80L -pinDir m_axis_aresetn left -pinY m_axis_aresetn 40L -pinDir s_axis_aclk left -pinY s_axis_aclk 100L -pinDir m_axis_aclk left -pinY m_axis_aclk 60L
+preplace inst axis_clock_adc21_real -pg 1 -lvl 2 -x 480 -y 980 -swap {0 1 2 3 4 5 6 7 10 8 11 9} -defaultsOSRD -pinDir S_AXIS left -pinY S_AXIS 20L -pinDir M_AXIS right -pinY M_AXIS 20R -pinDir s_axis_aresetn left -pinY s_axis_aresetn 80L -pinDir m_axis_aresetn left -pinY m_axis_aresetn 40L -pinDir s_axis_aclk left -pinY s_axis_aclk 100L -pinDir m_axis_aclk left -pinY m_axis_aclk 60L
+preplace inst axis_clock_adc00_imag -pg 1 -lvl 2 -x 480 -y 80 -swap {0 1 2 3 4 5 6 7 10 8 11 9} -defaultsOSRD -pinDir S_AXIS left -pinY S_AXIS 20L -pinDir M_AXIS right -pinY M_AXIS 20R -pinDir s_axis_aresetn left -pinY s_axis_aresetn 80L -pinDir m_axis_aresetn left -pinY m_axis_aresetn 40L -pinDir s_axis_aclk left -pinY s_axis_aclk 100L -pinDir m_axis_aclk left -pinY m_axis_aclk 60L
+preplace inst axis_clock_adc00_real -pg 1 -lvl 2 -x 480 -y 260 -swap {0 1 2 3 4 5 6 7 10 8 11 9} -defaultsOSRD -pinDir S_AXIS left -pinY S_AXIS 20L -pinDir M_AXIS right -pinY M_AXIS 20R -pinDir s_axis_aresetn left -pinY s_axis_aresetn 80L -pinDir m_axis_aresetn left -pinY m_axis_aresetn 40L -pinDir s_axis_aclk left -pinY s_axis_aclk 100L -pinDir m_axis_aclk left -pinY m_axis_aclk 60L
+preplace inst axis_clock_adc01_imag -pg 1 -lvl 2 -x 480 -y 440 -swap {0 1 2 3 4 5 6 7 10 8 11 9} -defaultsOSRD -pinDir S_AXIS left -pinY S_AXIS 20L -pinDir M_AXIS right -pinY M_AXIS 20R -pinDir s_axis_aresetn left -pinY s_axis_aresetn 80L -pinDir m_axis_aresetn left -pinY m_axis_aresetn 40L -pinDir s_axis_aclk left -pinY s_axis_aclk 100L -pinDir m_axis_aclk left -pinY m_axis_aclk 60L
+preplace inst axis_clock_adc01_real -pg 1 -lvl 2 -x 480 -y 1340 -swap {0 1 2 3 4 5 6 7 10 8 11 9} -defaultsOSRD -pinDir S_AXIS left -pinY S_AXIS 20L -pinDir M_AXIS right -pinY M_AXIS 20R -pinDir s_axis_aresetn left -pinY s_axis_aresetn 80L -pinDir m_axis_aresetn left -pinY m_axis_aresetn 40L -pinDir s_axis_aclk left -pinY s_axis_aclk 100L -pinDir m_axis_aclk left -pinY m_axis_aclk 60L
+preplace netloc PL_CLK_1 1 0 2 20 1540 360
+preplace netloc UserSYSREF_1 1 0 1 NJ 360
+preplace netloc m_axis_aclk_0_1 1 0 2 NJ 40 300
+preplace netloc m_axis_aresetn_0_1 1 0 2 NJ 20 340
+preplace netloc proc_sys_reset_0_peripheral_aresetn 1 0 2 40 1520 320
+preplace netloc s_axi_aclk_1 1 0 1 NJ 320
+preplace netloc s_axi_aresetn_1 1 0 1 NJ 340
+preplace netloc Conn1 1 0 1 NJ 100
+preplace netloc Conn2 1 0 1 NJ 300
+preplace netloc Conn4 1 0 1 NJ 220
+preplace netloc Conn5 1 0 1 NJ 240
+preplace netloc Conn7 1 0 1 NJ 140
+preplace netloc Conn8 1 0 1 NJ 160
+preplace netloc RFDC_m00_axis 1 1 1 N 280
+preplace netloc RFDC_m01_axis 1 1 1 N 100
+preplace netloc RFDC_m02_axis 1 1 1 N 1360
+preplace netloc RFDC_m03_axis 1 1 1 N 460
+preplace netloc RFDC_m22_axis 1 1 1 N 1000
+preplace netloc RFDC_m23_axis 1 1 1 N 820
+preplace netloc adc2_clk_1 1 0 1 NJ 120
+preplace netloc axis_clock_adc00_imag_M_AXIS 1 2 1 NJ 100
+preplace netloc axis_clock_adc00_real_M_AXIS 1 2 1 NJ 280
+preplace netloc axis_clock_adc01_imag_M_AXIS 1 2 1 NJ 460
+preplace netloc axis_clock_adc01_real_M_AXIS 1 2 1 NJ 1360
+preplace netloc axis_clock_adc20_imag_M_AXIS 1 2 1 NJ 1180
+preplace netloc axis_clock_adc20_real_M_AXIS 1 2 1 NJ 640
+preplace netloc axis_clock_adc21_imag_M_AXIS 1 2 1 NJ 820
+preplace netloc axis_clock_adc21_real_M_AXIS 1 2 1 NJ 1000
+preplace netloc usp_rf_data_converter_0_m20_axis 1 1 1 N 640
+preplace netloc usp_rf_data_converter_0_m21_axis 1 1 1 N 1180
+preplace netloc vin1_01_1 1 0 1 NJ 180
+preplace netloc vin1_23_1 1 0 1 NJ 200
+preplace netloc vin3_01_1 1 0 1 NJ 260
+preplace netloc vin3_23_1 1 0 1 NJ 280
+levelinfo -pg 1 0 170 480 620
+pagesize -pg 1 -db -bbox -sgen -180 0 820 1550
+",
+   "No Loops_ScaleFactor":"3.07786",
+   "No Loops_TopLeft":"-186,1222",
+   "commentid":"",
+   "guistr":"# # String gsaved with Nlview 7.0r4  2019-12-20 bk=1.5203 VDI=41 GEI=36 GUI=JA:10.0 TLS
+#  -string -flagsOSRD
+preplace port s_axi -pg 1 -lvl 0 -x 0 -y 290 -defaultsOSRD
+preplace port sysref_in -pg 1 -lvl 0 -x 0 -y 430 -defaultsOSRD
+preplace port adc2_clk -pg 1 -lvl 0 -x 0 -y 330 -defaultsOSRD
+preplace port vin2_01 -pg 1 -lvl 0 -x 0 -y 390 -defaultsOSRD
+preplace port vin2_23 -pg 1 -lvl 0 -x 0 -y 410 -defaultsOSRD
+preplace port port-id_s_axi_aclk -pg 1 -lvl 0 -x 0 -y 450 -defaultsOSRD
+preplace port port-id_s_axi_aresetn -pg 1 -lvl 0 -x 0 -y 470 -defaultsOSRD
+preplace port port-id_M_AXIS_ACLK -pg 1 -lvl 0 -x 0 -y 750 -defaultsOSRD
+preplace port port-id_M_AXIS_ARESETn -pg 1 -lvl 0 -x 0 -y 770 -defaultsOSRD
+preplace inst RFDC -pg 1 -lvl 2 -x 400 -y 420 -defaultsOSRD
+preplace inst clk_wiz_adc2 -pg 1 -lvl 1 -x 130 -y 840 -defaultsOSRD
+preplace inst axis_clock_adc20_real -pg 1 -lvl 3 -x 770 -y 640 -swap {0 1 2 3 4 5 6 7 9 11 8 10} -defaultsOSRD
+preplace inst axis_clock_adc20_imag -pg 1 -lvl 3 -x 770 -y 460 -defaultsOSRD
+preplace inst axis_clock_adc21_imag -pg 1 -lvl 3 -x 770 -y 820 -defaultsOSRD
+preplace inst axis_clock_adc21_real -pg 1 -lvl 3 -x 770 -y 1000 -defaultsOSRD
+preplace inst axis_clock_adc00_imag -pg 1 -lvl 3 -x 770 -y 280 -defaultsOSRD
+preplace inst axis_clock_adc00_real -pg 1 -lvl 3 -x 770 -y 100 -defaultsOSRD
+preplace inst clk_wiz_adc0 -pg 1 -lvl 1 -x 130 -y 680 -defaultsOSRD
+preplace netloc s_axi_aclk_1 1 0 2 NJ 450 NJ
+preplace netloc s_axi_aresetn_1 1 0 2 20 470 NJ
+preplace netloc usp_rf_data_converter_0_clk_adc2 1 0 3 30 910 NJ 910 540
+preplace netloc clk_wiz_0_clk_out1 1 1 2 260 780 580
+preplace netloc clk_wiz_0_locked 1 1 2 250 790 640
+preplace netloc m_axis_aclk_0_1 1 0 3 NJ 750 NJ 750 620
+preplace netloc m_axis_aresetn_0_1 1 0 3 NJ 770 NJ 770 610
+preplace netloc RFDC_clk_adc0 1 0 3 30 610 NJ 610 550
+preplace netloc clk_wiz_adc0_clk_out1 1 1 2 240 620 570
+preplace netloc clk_wiz_adc0_locked 1 1 2 230 630 560
+preplace netloc Conn1 1 0 2 NJ 290 NJ
+preplace netloc Conn2 1 0 2 NJ 430 NJ
+preplace netloc Conn3 1 0 2 NJ 330 NJ
+preplace netloc Conn4 1 0 2 NJ 390 NJ
+preplace netloc Conn5 1 0 2 NJ 410 NJ
+preplace netloc usp_rf_data_converter_0_m20_axis 1 2 1 630 400n
+preplace netloc RFDC_m22_axis 1 2 1 600 440n
+preplace netloc RFDC_m23_axis 1 2 1 590 460n
+preplace netloc usp_rf_data_converter_0_m21_axis 1 2 1 N 420
+preplace netloc RFDC_m00_axis 1 2 1 540 60n
+preplace netloc RFDC_m01_axis 1 2 1 600 240n
+levelinfo -pg 1 0 130 400 770 910
+pagesize -pg 1 -db -bbox -sgen -180 0 910 1100
+"
+}
+0
