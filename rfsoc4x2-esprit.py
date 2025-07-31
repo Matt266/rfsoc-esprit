@@ -25,7 +25,7 @@ RFSOC4X2_LMK_FREQ = 245.76
 RFSOC4X2_LMX_FREQ = 491.52
 
 
-class CaptureADCsMTS(Overlay):
+class RFSoC4x2_ESPRIT(Overlay):
     """Overlay for DoA Estimation with ESPRIT on the RFSoC4x2"""
     def __init__(self, bitfile_name='rfsoc4x2-esprit.xsa', **kwargs):
         xrfclk.set_ref_clks(lmk_freq = RFSOC4X2_LMK_FREQ, lmx_freq = RFSOC4X2_LMX_FREQ)
@@ -136,7 +136,7 @@ class CaptureADCsMTS(Overlay):
 
         # allocate buffers and start DMA transfer
         # DMA will not actually transfer anything because the packet generator is not triggered
-        # for RFSoC4x2: 4 Antennas -> 3 Sources + 1 Number Sources -> 4*32bit packages
+        # for RFSoC4x2: 4 Antennas -> 1 Number Sources + 3 DoAs -> 4*32bit packages
         buffer_esprit = allocate(shape=(4*size), dtype=np.int32)
 
         dma_esprit.recvchannel.transfer(buffer_esprit)
@@ -158,21 +158,15 @@ class CaptureADCsMTS(Overlay):
         # release dma transfer buffer
         buffer_esprit.freebuffer()
 
-        # convert to double data type, normalize it, and return result
-        data_adca_real = np.divide(data_adca_real.astype('double'), 2**15-1)
-        data_adcb_real = np.divide(data_adcb_real.astype('double'), 2**15-1)
-        data_adcc_real = np.divide(data_adcc_real.astype('double'), 2**15-1)
-        data_adcd_real = np.divide(data_adcd_real.astype('double'), 2**15-1)
-        data_adca_imag = np.divide(data_adca_imag.astype('double'), 2**15-1)
-        data_adcb_imag = np.divide(data_adcb_imag.astype('double'), 2**15-1)
-        data_adcc_imag = np.divide(data_adcc_imag.astype('double'), 2**15-1)
-        data_adcd_imag = np.divide(data_adcd_imag.astype('double'), 2**15-1)
-
-        data_adca = data_adca_real + 1j* data_adca_imag
-        data_adcb = data_adcb_real + 1j* data_adcb_imag
-        data_adcc = data_adcc_real + 1j* data_adcc_imag
-        data_adcd = data_adcd_real + 1j* data_adcd_imag
-        return data_adca[0:size], data_adcb[0:size], data_adcc[0:size], data_adcd[0:size]
+        # each package consists of 4 int32:
+        # 1 Number Sources on index 0 (actual int32)
+        # 3 DoAs on index 1-3 (float32 viewed as int32)
+        #   1. reshape into groups of 4
+        data_esprit = data_esprit.reshape(-1, 4)
+        #   2. extract source numbers and doas
+        num_sources_list = data_esprit[:, 0].tolist()
+        doas_list = data_esprit[:, 1:4].view(np.float32).tolist()
+        return num_sources_list, doas_list
 
 def resolve_binary_path(bitfile_name):
     """ this helper function is necessary to locate the bit file during overlay loading"""
