@@ -1,19 +1,19 @@
 {
   "schema": "xilinx.com:schema:json_instance:1.0",
   "ip_inst": {
-    "xci_name": "overlay_DelayAndSum_0_1",
-    "cell_name": "DelayAndSum",
-    "component_reference": "othr:hls:DelayAndSum:2.1",
-    "ip_revision": "2114042933",
-    "gen_directory": "../../../../../../RFSoC-ESPRIT.gen/sources_1/bd/overlay/ip/overlay_DelayAndSum_0_1",
+    "xci_name": "overlay_esprit_0_0",
+    "cell_name": "esprit_0",
+    "component_reference": "othr:hls:esprit:1.0",
+    "ip_revision": "2114194899",
+    "gen_directory": "../../../../../../RFSoC-ESPRIT.gen/sources_1/bd/overlay/ip/overlay_esprit_0_0",
     "parameters": {
       "component_parameters": {
-        "Component_Name": [ { "value": "overlay_DelayAndSum_0_1", "resolve_type": "user", "usage": "all" } ],
-        "clk_period": [ { "value": "5", "enabled": false, "usage": "all" } ],
+        "Component_Name": [ { "value": "overlay_esprit_0_0", "resolve_type": "user", "usage": "all" } ],
+        "clk_period": [ { "value": "10", "enabled": false, "usage": "all" } ],
         "machine": [ { "value": "64", "enabled": false, "usage": "all" } ],
         "combinational": [ { "value": "0", "enabled": false, "usage": "all" } ],
-        "latency": [ { "value": "43", "enabled": false, "usage": "all" } ],
-        "II": [ { "value": "1", "enabled": false, "usage": "all" } ]
+        "latency": [ { "value": "undef", "enabled": false, "usage": "all" } ],
+        "II": [ { "value": "undef", "enabled": false, "usage": "all" } ]
       },
       "model_parameters": {
         "C_S_AXI_CONTROL_ADDR_WIDTH": [ { "value": "7", "resolve_type": "generated", "format": "long", "usage": "all" } ],
@@ -35,9 +35,9 @@
       },
       "runtime_parameters": {
         "IPCONTEXT": [ { "value": "IP_Integrator" } ],
-        "IPREVISION": [ { "value": "2114042933" } ],
+        "IPREVISION": [ { "value": "2114194899" } ],
         "MANAGED": [ { "value": "TRUE" } ],
-        "OUTPUTDIR": [ { "value": "../../../../../../RFSoC-ESPRIT.gen/sources_1/bd/overlay/ip/overlay_DelayAndSum_0_1" } ],
+        "OUTPUTDIR": [ { "value": "../../../../../../RFSoC-ESPRIT.gen/sources_1/bd/overlay/ip/overlay_esprit_0_0" } ],
         "SELECTEDSIMMODEL": [ { "value": "" } ],
         "SHAREDDIR": [ { "value": "../../ipshared" } ],
         "SWVERSION": [ { "value": "2024.1" } ],
@@ -90,14 +90,10 @@
         "in4_imag_TDATA": [ { "direction": "in", "size_left": "15", "size_right": "0" } ],
         "in4_imag_TREADY": [ { "direction": "out" } ],
         "in4_imag_TVALID": [ { "direction": "in" } ],
-        "out_real_TDATA": [ { "direction": "out", "size_left": "15", "size_right": "0" } ],
-        "out_real_TLAST": [ { "direction": "out", "size_left": "0", "size_right": "0" } ],
-        "out_real_TREADY": [ { "direction": "in" } ],
-        "out_real_TVALID": [ { "direction": "out" } ],
-        "out_imag_TDATA": [ { "direction": "out", "size_left": "15", "size_right": "0" } ],
-        "out_imag_TLAST": [ { "direction": "out", "size_left": "0", "size_right": "0" } ],
-        "out_imag_TREADY": [ { "direction": "in" } ],
-        "out_imag_TVALID": [ { "direction": "out" } ]
+        "outStrm_TDATA": [ { "direction": "out", "size_left": "31", "size_right": "0" } ],
+        "outStrm_TLAST": [ { "direction": "out", "size_left": "0", "size_right": "0" } ],
+        "outStrm_TREADY": [ { "direction": "in" } ],
+        "outStrm_TVALID": [ { "direction": "out" } ]
       },
       "interfaces": {
         "s_axi_control": {
@@ -163,7 +159,7 @@
           "abstraction_type": "xilinx.com:signal:clock_rtl:1.0",
           "mode": "slave",
           "parameters": {
-            "ASSOCIATED_BUSIF": [ { "value": "s_axi_control:in1_real:in1_imag:in2_real:in2_imag:in3_real:in3_imag:in4_real:in4_imag:out_real:out_imag", "value_src": "constant", "value_permission": "bd_and_user", "usage": "all" } ],
+            "ASSOCIATED_BUSIF": [ { "value": "s_axi_control:in1_real:in1_imag:in2_real:in2_imag:in3_real:in3_imag:in4_real:in4_imag:outStrm", "value_src": "constant", "value_permission": "bd_and_user", "usage": "all" } ],
             "ASSOCIATED_RESET": [ { "value": "ap_rst_n", "value_src": "constant", "value_permission": "bd_and_user", "usage": "all" } ],
             "FREQ_HZ": [ { "value": "149999969", "value_src": "user_prop", "value_permission": "bd_and_user", "resolve_type": "generated", "format": "long", "is_ips_inferred": true, "is_static_object": false } ],
             "FREQ_TOLERANCE_HZ": [ { "value": "0", "value_permission": "bd_and_user", "resolve_type": "generated", "format": "long", "is_ips_inferred": true, "is_static_object": false } ],
@@ -400,13 +396,13 @@
             "TVALID": [ { "physical_name": "in4_imag_TVALID" } ]
           }
         },
-        "out_real": {
+        "outStrm": {
           "vlnv": "xilinx.com:interface:axis:1.0",
           "abstraction_type": "xilinx.com:interface:axis_rtl:1.0",
           "mode": "master",
           "parameters": {
             "TUSER_WIDTH": [ { "value": "0", "value_src": "constant", "value_permission": "bd_and_user", "usage": "all" } ],
-            "TDATA_NUM_BYTES": [ { "value": "2", "value_src": "constant", "value_permission": "bd_and_user", "resolve_type": "generated", "format": "long", "is_ips_inferred": true, "is_static_object": false } ],
+            "TDATA_NUM_BYTES": [ { "value": "4", "value_src": "constant", "value_permission": "bd_and_user", "resolve_type": "generated", "format": "long", "is_ips_inferred": true, "is_static_object": false } ],
             "TDEST_WIDTH": [ { "value": "0", "value_src": "constant", "value_permission": "bd_and_user", "resolve_type": "generated", "format": "long", "is_ips_inferred": true, "is_static_object": false } ],
             "TID_WIDTH": [ { "value": "0", "value_src": "constant", "value_permission": "bd_and_user", "resolve_type": "generated", "format": "long", "is_ips_inferred": true, "is_static_object": false } ],
             "HAS_TREADY": [ { "value": "1", "value_src": "constant", "value_permission": "bd_and_user", "resolve_type": "generated", "format": "long", "is_ips_inferred": true, "is_static_object": false } ],
@@ -420,36 +416,10 @@
             "INSERT_VIP": [ { "value": "0", "resolve_type": "user", "format": "long", "usage": "simulation.rtl", "is_ips_inferred": true, "is_static_object": false } ]
           },
           "port_maps": {
-            "TDATA": [ { "physical_name": "out_real_TDATA" } ],
-            "TLAST": [ { "physical_name": "out_real_TLAST" } ],
-            "TREADY": [ { "physical_name": "out_real_TREADY" } ],
-            "TVALID": [ { "physical_name": "out_real_TVALID" } ]
-          }
-        },
-        "out_imag": {
-          "vlnv": "xilinx.com:interface:axis:1.0",
-          "abstraction_type": "xilinx.com:interface:axis_rtl:1.0",
-          "mode": "master",
-          "parameters": {
-            "TUSER_WIDTH": [ { "value": "0", "value_src": "constant", "value_permission": "bd_and_user", "usage": "all" } ],
-            "TDATA_NUM_BYTES": [ { "value": "2", "value_src": "constant", "value_permission": "bd_and_user", "resolve_type": "generated", "format": "long", "is_ips_inferred": true, "is_static_object": false } ],
-            "TDEST_WIDTH": [ { "value": "0", "value_src": "constant", "value_permission": "bd_and_user", "resolve_type": "generated", "format": "long", "is_ips_inferred": true, "is_static_object": false } ],
-            "TID_WIDTH": [ { "value": "0", "value_src": "constant", "value_permission": "bd_and_user", "resolve_type": "generated", "format": "long", "is_ips_inferred": true, "is_static_object": false } ],
-            "HAS_TREADY": [ { "value": "1", "value_src": "constant", "value_permission": "bd_and_user", "resolve_type": "generated", "format": "long", "is_ips_inferred": true, "is_static_object": false } ],
-            "HAS_TSTRB": [ { "value": "0", "value_src": "constant", "value_permission": "bd_and_user", "resolve_type": "generated", "format": "long", "is_ips_inferred": true, "is_static_object": false } ],
-            "HAS_TKEEP": [ { "value": "0", "value_src": "constant", "value_permission": "bd_and_user", "resolve_type": "generated", "format": "long", "is_ips_inferred": true, "is_static_object": false } ],
-            "HAS_TLAST": [ { "value": "1", "value_src": "constant", "value_permission": "bd_and_user", "resolve_type": "generated", "format": "long", "is_ips_inferred": true, "is_static_object": false } ],
-            "FREQ_HZ": [ { "value": "149999969", "value_src": "user_prop", "value_permission": "bd_and_user", "resolve_type": "generated", "format": "long", "is_ips_inferred": true, "is_static_object": false } ],
-            "PHASE": [ { "value": "0.0", "value_permission": "bd_and_user", "resolve_type": "generated", "format": "float", "is_ips_inferred": true, "is_static_object": false } ],
-            "CLK_DOMAIN": [ { "value": "overlay_zynq_ultra_ps_e_0_1_pl_clk0", "value_src": "default_prop", "value_permission": "bd_and_user", "resolve_type": "generated", "is_ips_inferred": true, "is_static_object": false } ],
-            "LAYERED_METADATA": [ { "value": "undef", "value_permission": "bd_and_user", "resolve_type": "generated", "is_ips_inferred": true, "is_static_object": false } ],
-            "INSERT_VIP": [ { "value": "0", "resolve_type": "user", "format": "long", "usage": "simulation.rtl", "is_ips_inferred": true, "is_static_object": false } ]
-          },
-          "port_maps": {
-            "TDATA": [ { "physical_name": "out_imag_TDATA" } ],
-            "TLAST": [ { "physical_name": "out_imag_TLAST" } ],
-            "TREADY": [ { "physical_name": "out_imag_TREADY" } ],
-            "TVALID": [ { "physical_name": "out_imag_TVALID" } ]
+            "TDATA": [ { "physical_name": "outStrm_TDATA" } ],
+            "TLAST": [ { "physical_name": "outStrm_TLAST" } ],
+            "TREADY": [ { "physical_name": "outStrm_TREADY" } ],
+            "TVALID": [ { "physical_name": "outStrm_TVALID" } ]
           }
         }
       },
@@ -608,147 +578,135 @@
                     }
                   }
                 },
-                "phi": {
+                "args_Delta": {
                   "address_offset": "20",
                   "size": 32,
-                  "display_name": "phi",
-                  "description": "Data signal of phi",
+                  "display_name": "args_Delta",
+                  "description": "Data signal of args_Delta",
                   "access": "write-only",
                   "reset_value": "0",
                   "fields": {
-                    "phi": {
+                    "args_Delta": {
                       "bit_offset": 0,
-                      "bit_width": 20,
-                      "description": "Bit 19 to 0 of phi",
+                      "bit_width": 32,
+                      "description": "Bit 31 to 0 of args_Delta",
                       "access": "write-only"
-                    },
-                    "RESERVED": {
-                      "bit_offset": 20,
-                      "bit_width": 12,
-                      "description": "Reserved.  0s on read.",
-                      "access": "read-only"
                     }
                   }
                 },
-                "fc": {
+                "args_frequency": {
                   "address_offset": "28",
                   "size": 32,
-                  "display_name": "fc",
-                  "description": "Data signal of fc",
+                  "display_name": "args_frequency",
+                  "description": "Data signal of args_frequency",
                   "access": "write-only",
                   "reset_value": "0",
                   "fields": {
-                    "fc": {
+                    "args_frequency": {
                       "bit_offset": 0,
                       "bit_width": 32,
-                      "description": "Bit 31 to 0 of fc",
+                      "description": "Bit 31 to 0 of args_frequency",
                       "access": "write-only"
                     }
                   }
                 },
-                "xpos1": {
+                "args_c": {
                   "address_offset": "36",
                   "size": 32,
-                  "display_name": "xpos1",
-                  "description": "Data signal of xpos1",
+                  "display_name": "args_c",
+                  "description": "Data signal of args_c",
                   "access": "write-only",
                   "reset_value": "0",
                   "fields": {
-                    "xpos1": {
+                    "args_c": {
                       "bit_offset": 0,
                       "bit_width": 32,
-                      "description": "Bit 31 to 0 of xpos1",
+                      "description": "Bit 31 to 0 of args_c",
                       "access": "write-only"
                     }
                   }
                 },
-                "xpos2": {
+                "args_num_snapshots": {
                   "address_offset": "44",
                   "size": 32,
-                  "display_name": "xpos2",
-                  "description": "Data signal of xpos2",
+                  "display_name": "args_num_snapshots",
+                  "description": "Data signal of args_num_snapshots",
                   "access": "write-only",
                   "reset_value": "0",
                   "fields": {
-                    "xpos2": {
+                    "args_num_snapshots": {
                       "bit_offset": 0,
                       "bit_width": 32,
-                      "description": "Bit 31 to 0 of xpos2",
+                      "description": "Bit 31 to 0 of args_num_snapshots",
                       "access": "write-only"
                     }
                   }
                 },
-                "xpos3": {
+                "args_vec_iters": {
                   "address_offset": "52",
                   "size": 32,
-                  "display_name": "xpos3",
-                  "description": "Data signal of xpos3",
+                  "display_name": "args_vec_iters",
+                  "description": "Data signal of args_vec_iters",
                   "access": "write-only",
                   "reset_value": "0",
                   "fields": {
-                    "xpos3": {
+                    "args_vec_iters": {
                       "bit_offset": 0,
                       "bit_width": 32,
-                      "description": "Bit 31 to 0 of xpos3",
+                      "description": "Bit 31 to 0 of args_vec_iters",
                       "access": "write-only"
                     }
                   }
                 },
-                "xpos4": {
+                "args_val_iters": {
                   "address_offset": "60",
                   "size": 32,
-                  "display_name": "xpos4",
-                  "description": "Data signal of xpos4",
+                  "display_name": "args_val_iters",
+                  "description": "Data signal of args_val_iters",
                   "access": "write-only",
                   "reset_value": "0",
                   "fields": {
-                    "xpos4": {
+                    "args_val_iters": {
                       "bit_offset": 0,
                       "bit_width": 32,
-                      "description": "Bit 31 to 0 of xpos4",
+                      "description": "Bit 31 to 0 of args_val_iters",
                       "access": "write-only"
                     }
                   }
                 },
-                "axis_packet_size": {
+                "args_axis_packet_size": {
                   "address_offset": "68",
                   "size": 32,
-                  "display_name": "axis_packet_size",
-                  "description": "Data signal of axis_packet_size",
+                  "display_name": "args_axis_packet_size",
+                  "description": "Data signal of args_axis_packet_size",
                   "access": "write-only",
                   "reset_value": "0",
                   "fields": {
-                    "axis_packet_size": {
+                    "args_axis_packet_size": {
                       "bit_offset": 0,
-                      "bit_width": 26,
-                      "description": "Bit 25 to 0 of axis_packet_size",
+                      "bit_width": 32,
+                      "description": "Bit 31 to 0 of args_axis_packet_size",
                       "access": "write-only"
-                    },
-                    "RESERVED": {
-                      "bit_offset": 26,
-                      "bit_width": 6,
-                      "description": "Reserved.  0s on read.",
-                      "access": "read-only"
                     }
                   }
                 },
-                "invert_channel": {
+                "args_invert_channel": {
                   "address_offset": "76",
                   "size": 32,
-                  "display_name": "invert_channel",
-                  "description": "Data signal of invert_channel",
+                  "display_name": "args_invert_channel",
+                  "description": "Data signal of args_invert_channel",
                   "access": "write-only",
                   "reset_value": "0",
                   "fields": {
-                    "invert_channel": {
+                    "args_invert_channel": {
                       "bit_offset": 0,
-                      "bit_width": 10,
-                      "description": "Bit 9 to 0 of invert_channel",
+                      "bit_width": 8,
+                      "description": "Bit 7 to 0 of args_invert_channel",
                       "access": "write-only"
                     },
                     "RESERVED": {
-                      "bit_offset": 10,
-                      "bit_width": 22,
+                      "bit_offset": 8,
+                      "bit_width": 24,
                       "description": "Reserved.  0s on read.",
                       "access": "read-only"
                     }
