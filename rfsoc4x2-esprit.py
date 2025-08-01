@@ -8,8 +8,12 @@ import time
 import os
 import subprocess
 
-import importlib
-esprit_driver = importlib.import_module("hls-esprit/esprit_driver")
+import importlib.util
+import os
+driver_path = os.path.join('hls-esprit', 'pynq_driver', 'esprit_driver.py')
+spec = importlib.util.spec_from_file_location("esprit_driver", driver_path)
+esprit_driver = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(esprit_driver)
 
 MODULE_PATH = os.path.dirname(os.path.realpath(__file__))
 CLOCKWIZARD_LOCK_ADDRESS = 0x0004
@@ -142,7 +146,7 @@ class RFSoC4x2_ESPRIT(Overlay):
         dma_esprit.recvchannel.transfer(buffer_esprit)
 
         # configure packet generation
-        esprit.packet_size = size
+        esprit.axis_packet_size = size
         esprit.auto_restart_counter = size
         esprit.ctrl_auto_restart = True
 
